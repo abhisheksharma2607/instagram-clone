@@ -1,0 +1,307 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fafafa;
+    color: #262626;
+    font-family: 'Poppins', sans-serif;
+}
+
+.app {
+    display: flex;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    padding: 30px 20px;
+    border-right: 1px solid #dbdbdb;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-family: cursive;
+    font-size: 29px;
+    margin: 10px 0 35px 8px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    text-decoration: none;
+    color: #262626;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #f2f2f2;
+}
+
+.sidebar a i {
+    font-size: 21px;
+    width: 25px;
+}
+
+.sidebar .more {
+    margin-top: auto;
+}
+
+/* Main */
+
+.main-content {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 35px 20px;
+}
+
+.feed {
+    width: 470px;
+    max-width: 100%;
+}
+
+/* Stories */
+
+.stories {
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    padding: 10px 5px 22px;
+    margin-bottom: 20px;
+}
+
+.story {
+    text-align: center;
+    min-width: 65px;
+    cursor: pointer;
+}
+
+.story img {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid #e1306c;
+    object-fit: cover;
+}
+
+.story p {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Posts */
+
+.post {
+    background: white;
+    border-bottom: 1px solid #dbdbdb;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.post-header img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-user {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.post-user small {
+    display: block;
+    font-weight: 400;
+    color: #777;
+}
+
+.post-image {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #eee;
+    border-radius: 3px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 18px;
+    padding: 12px 0;
+    font-size: 23px;
+}
+
+.post-actions i {
+    cursor: pointer;
+}
+
+.post-actions .save {
+    margin-left: auto;
+}
+
+.post-actions .liked {
+    color: #ed4956;
+}
+
+.likes, .caption, .comments {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.caption strong {
+    margin-right: 5px;
+}
+
+.comments {
+    color: #8e8e8e;
+}
+
+.comment-input {
+    border: none;
+    outline: none;
+    padding: 8px 0;
+    width: 100%;
+    border-bottom: 1px solid #eee;
+}
+
+/* Right Panel */
+
+.right-panel {
+    width: 290px;
+    padding-top: 15px;
+}
+
+.my-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.my-account img,
+.suggestion img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.my-account div,
+.suggestion div {
+    flex: 1;
+}
+
+.my-account strong,
+.suggestion strong {
+    display: block;
+    font-size: 12px;
+}
+
+.my-account small {
+    font-size: 11px;
+    color: gray;
+}
+
+button {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.suggestion-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.suggestion-heading a {
+    color: #262626;
+    text-decoration: none;
+}
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 10px;
+    color: #bbb;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media(max-width: 1100px) {
+    .right-panel {
+        display: none;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        justify-content: center;
+    }
+
+    .sidebar a i {
+        font-size: 22px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 10px;
+    }
+
+    .feed {
+        width: 100%;
+    }
+}
