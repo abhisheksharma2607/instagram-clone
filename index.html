@@ -43,7 +43,33 @@
             <div class="stories" id="stories"></div>
 
             <!-- Posts -->
-            <div id="posts-container"></div>
+            <div id="posts-container">
+<!-- Create Post Button -->
+<div class="create-post">
+    <button id="open-create">
+        <i class="fa-solid fa-plus"></i> Create New Post
+    </button>
+</div>
+
+<!-- Create Post Modal -->
+<div class="modal" id="post-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Create New Post</h3>
+            <button id="close-modal">✕</button>
+        </div>
+
+        <input type="file" id="image-upload" accept="image/*">
+
+        <img id="image-preview" alt="Image preview">
+
+        <textarea id="post-caption"
+        placeholder="Write a caption..."></textarea>
+
+        <button id="publish-post">Share Post</button>
+    </div>
+</div>
+</div>
 
         </section>
 
