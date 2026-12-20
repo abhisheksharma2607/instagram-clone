@@ -19,14 +19,18 @@
         <h1 class="logo">Instagram</h1>
 
         <nav>
-            <a class="active" href="#"><i class="fa-solid fa-house"></i> Home</a>
+            <a class="active" href="#" id="home-link">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
             <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
             <a href="#"><i class="fa-regular fa-compass"></i> Explore</a>
             <a href="#"><i class="fa-solid fa-clapperboard"></i> Reels</a>
             <a href="#"><i class="fa-brands fa-facebook-messenger"></i> Messages</a>
             <a href="#"><i class="fa-regular fa-heart"></i> Notifications</a>
             <a href="#"><i class="fa-solid fa-plus"></i> Create</a>
-            <a href="#"><i class="fa-regular fa-user"></i> Profile</a>
+            <a href="#" id="profile-link">
+                <i class="fa-regular fa-user"></i> Profile
+            </a>
         </nav>
 
         <a class="more" href="#">
@@ -72,6 +76,65 @@
 </div>
 
         </section>
+
+<!-- PROFILE PAGE -->
+<section class="profile-view" id="profile-view">
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+            <img
+                id="profile-image"
+                src="https://i.pravatar.cc/200?img=12"
+                alt="Profile picture"
+            >
+
+            <input
+                type="file"
+                id="profile-image-upload"
+                accept="image/*"
+                hidden
+            >
+        </div>
+
+        <div class="profile-details">
+
+            <div class="profile-top">
+                <h2 id="profile-username">your_username</h2>
+                <button id="edit-profile-btn">Edit Profile</button>
+            </div>
+
+            <div class="profile-stats">
+                <span><strong id="profile-post-count">0</strong> posts</span>
+                <span><strong id="profile-follower-count">125</strong> followers</span>
+                <span><strong id="profile-following-count">180</strong> following</span>
+            </div>
+
+            <div class="profile-bio">
+                <strong id="profile-name">Abhishek Sharma</strong>
+                <p id="profile-bio-text">Creative mind. Developer. Storyteller. ✨</p>
+            </div>
+
+            <button id="change-photo-btn" class="change-photo">
+                Change Profile Photo
+            </button>
+
+        </div>
+    </div>
+
+    <div class="profile-tabs">
+        <span class="active">
+            <i class="fa-solid fa-table-cells"></i> POSTS
+        </span>
+        <span>
+            <i class="fa-regular fa-bookmark"></i> SAVED
+        </span>
+    </div>
+
+    <div class="profile-grid" id="profile-grid"></div>
+
+</section>
+
 
         <!-- Right Suggestions -->
         <aside class="right-panel">

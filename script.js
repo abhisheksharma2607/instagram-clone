@@ -1,9 +1,35 @@
 
-/* =================================
-   INSTAGRAM CLONE - PHASE 3
-================================= */
+/* =====================================
+   INSTAGRAM CLONE
+   Complete JavaScript - Version 3.1
+===================================== */
 
-// Sample posts
+// 1. USER DATA
+
+const users = [
+    { name: "rahul", img: 11 },
+    { name: "priya", img: 47 },
+    { name: "rohit", img: 13 },
+    { name: "ananya", img: 44 },
+    { name: "vikas", img: 14 },
+    { name: "neha", img: 45 }
+];
+
+// 2. STORIES
+
+const storiesContainer = document.getElementById("stories");
+
+users.forEach(user => {
+    storiesContainer.innerHTML += `
+        <div class="story">
+            <img src="https://i.pravatar.cc/100?img=${user.img}">
+            <p>${user.name}</p>
+        </div>
+    `;
+});
+
+// 3. DEFAULT POSTS
+
 const defaultPosts = [
     {
         id: 1,
@@ -43,36 +69,54 @@ const defaultPosts = [
     }
 ];
 
-// Load posts from LocalStorage
-let posts;
+// 4. LOCAL STORAGE
 
-try {
-    posts = JSON.parse(localStorage.getItem("instagram_posts"))
-        || defaultPosts;
-} catch {
-    posts = defaultPosts;
-}
+const STORAGE_KEY = "instagram_posts";
 
-posts = posts.map(post => ({
-    ...post,
-    liked: Boolean(post.liked),
-    saved: Boolean(post.saved),
-    comments: Array.isArray(post.comments) ? post.comments : []
-}));
-
-const container = document.getElementById("posts-container");
-
-// Save posts
-function savePosts() {
+function loadPosts() {
     try {
-        localStorage.setItem("instagram_posts", JSON.stringify(posts));
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedData) {
+            return defaultPosts.map(post => ({ ...post, comments: [] }));
+        }
+
+        const data = JSON.parse(savedData);
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid saved post data");
+        }
+
+        return data.map(post => ({
+            ...post,
+            liked: Boolean(post.liked),
+            saved: Boolean(post.saved),
+            comments: Array.isArray(post.comments)
+                ? post.comments
+                : []
+        }));
+
     } catch (error) {
-        alert("Storage is full. Try a smaller image.");
-        console.error(error);
+        console.error("Loading posts failed:", error);
+        return defaultPosts.map(post => ({ ...post, comments: [] }));
     }
 }
 
-// Escape user-generated text
+let posts = loadPosts();
+
+function savePosts() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        return true;
+    } catch (error) {
+        console.error("Saving posts failed:", error);
+        alert("Storage is full. Please use a smaller image.");
+        return false;
+    }
+}
+
+// 5. HTML TEXT PROTECTION
+
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -83,7 +127,10 @@ function escapeHTML(value) {
     })[char]);
 }
 
-// Render all posts
+// 6. RENDER POSTS
+
+const container = document.getElementById("posts-container");
+
 function renderPosts() {
 
     container.innerHTML = "";
@@ -111,25 +158,21 @@ function renderPosts() {
                         ${escapeHTML(post.username)}
                         <small>${escapeHTML(post.location)}</small>
                     </div>
-
-                    <i class="fa-solid fa-ellipsis"></i>
                 </div>
 
                 <img class="post-image"
                     src="${imageSource}"
-                    alt="Post by ${escapeHTML(post.username)}">
+                    alt="Instagram post">
 
                 <div class="post-actions">
 
-                    <i class="${post.liked ? "fa-solid liked" : "fa-regular"} fa-heart like-btn"
-                    data-index="${index}"></i>
+                    <i class="${post.liked ? "fa-solid liked" : "fa-regular"} fa-heart like-btn"></i>
 
                     <i class="fa-regular fa-comment comment-focus"></i>
 
                     <i class="fa-regular fa-paper-plane"></i>
 
-                    <i class="${post.saved ? "fa-solid saved" : "fa-regular"} fa-bookmark save-btn"
-                    data-index="${index}"></i>
+                    <i class="${post.saved ? "fa-solid saved" : "fa-regular"} fa-bookmark save-btn"></i>
 
                 </div>
 
@@ -155,7 +198,8 @@ function renderPosts() {
     });
 }
 
-// Toggle Like
+// 7. LIKE FUNCTION
+
 function toggleLike(index) {
 
     const post = posts[index];
@@ -167,22 +211,27 @@ function toggleLike(index) {
     renderPosts();
 }
 
-// Like button click
-container.addEventListener("click", function(event) {
+// 8. POST INTERACTIONS
+
+container.addEventListener("click", event => {
 
     const likeButton = event.target.closest(".like-btn");
 
     if (likeButton) {
-        toggleLike(Number(likeButton.dataset.index));
+        const index = Number(
+            likeButton.closest(".post").dataset.index
+        );
+
+        toggleLike(index);
         return;
     }
 
-    // Save / Unsave post
     const saveButton = event.target.closest(".save-btn");
 
     if (saveButton) {
-
-        const index = Number(saveButton.dataset.index);
+        const index = Number(
+            saveButton.closest(".post").dataset.index
+        );
 
         posts[index].saved = !posts[index].saved;
 
@@ -191,20 +240,23 @@ container.addEventListener("click", function(event) {
         return;
     }
 
-    // Focus comment input
-    if (event.target.closest(".comment-focus")) {
-        const post = event.target.closest(".post");
-        post.querySelector(".comment-input").focus();
+    const commentButton = event.target.closest(".comment-focus");
+
+    if (commentButton) {
+        commentButton.closest(".post")
+            .querySelector(".comment-input").focus();
     }
 });
 
-// Double click image to like
-container.addEventListener("dblclick", function(event) {
+// 9. DOUBLE CLICK TO LIKE
+
+container.addEventListener("dblclick", event => {
 
     if (event.target.classList.contains("post-image")) {
 
-        const postElement = event.target.closest(".post");
-        const index = Number(postElement.dataset.index);
+        const index = Number(
+            event.target.closest(".post").dataset.index
+        );
 
         if (!posts[index].liked) {
             toggleLike(index);
@@ -212,8 +264,9 @@ container.addEventListener("dblclick", function(event) {
     }
 });
 
-// Add comments using Enter
-container.addEventListener("keydown", function(event) {
+// 10. ADD COMMENTS
+
+container.addEventListener("keydown", event => {
 
     if (
         event.target.classList.contains("comment-input") &&
@@ -222,13 +275,13 @@ container.addEventListener("keydown", function(event) {
 
         const input = event.target;
         const index = Number(input.dataset.index);
-        const text = input.value.trim();
+        const comment = input.value.trim();
 
-        if (!text) return;
+        if (!comment) return;
 
         posts[index].comments.push({
             username: "your_username",
-            text: text
+            text: comment
         });
 
         savePosts();
@@ -236,7 +289,8 @@ container.addEventListener("keydown", function(event) {
     }
 });
 
-// Create Post functionality
+// 11. CREATE POST
+
 const modal = document.getElementById("post-modal");
 const openCreate = document.getElementById("open-create");
 const closeModal = document.getElementById("close-modal");
@@ -263,18 +317,19 @@ imageUpload.addEventListener("change", () => {
 
     if (!file.type.startsWith("image/")) {
         alert("Select a valid image.");
+        imageUpload.value = "";
         return;
     }
 
-    if (file.size > 1 * 1024 * 1024) {
-        alert("Choose an image smaller than 1 MB.");
+    if (file.size > 700 * 1024) {
+        alert("Choose an image smaller than 700 KB.");
         imageUpload.value = "";
         return;
     }
 
     const reader = new FileReader();
 
-    reader.onload = function(event) {
+    reader.onload = event => {
         uploadedImage = event.target.result;
         imagePreview.src = uploadedImage;
         imagePreview.style.display = "block";
@@ -305,7 +360,11 @@ publishPost.addEventListener("click", () => {
 
     posts.unshift(newPost);
 
-    savePosts();
+    if (!savePosts()) {
+        posts.shift();
+        return;
+    }
+
     renderPosts();
 
     modal.style.display = "none";
@@ -315,10 +374,9 @@ publishPost.addEventListener("click", () => {
     uploadedImage = "";
 });
 
-// Suggestions
-const suggestions = document.getElementById("suggestions");
+// 12. SUGGESTIONS
 
-suggestions.innerHTML = "";
+const suggestions = document.getElementById("suggestions");
 
 users.slice(0, 5).forEach(user => {
 
@@ -326,12 +384,244 @@ users.slice(0, 5).forEach(user => {
         <div class="suggestion">
             <img src="https://i.pravatar.cc/100?img=${user.img}">
             <div>
-                <strong>${escapeHTML(user.name)}</strong>
+                <strong>${user.name}</strong>
             </div>
             <button>Follow</button>
         </div>
     `;
 });
 
-// Initial render
+// 13. INITIALIZE APP
+
 renderPosts();
+
+console.log("Instagram Clone initialized successfully!");
+console.log("Posts loaded:", posts.length);
+
+/* =====================================
+   PHASE 4 - PROFILE PAGE
+===================================== */
+
+const profileView = document.getElementById("profile-view");
+const feedView = document.querySelector(".feed");
+const rightPanel = document.querySelector(".right-panel");
+
+const profileLink = document.getElementById("profile-link");
+const profileGrid = document.getElementById("profile-grid");
+
+const profileImage = document.getElementById("profile-image");
+const profileImageUpload = document.getElementById("profile-image-upload");
+
+const profileBioText = document.getElementById("profile-bio-text");
+const profileName = document.getElementById("profile-name");
+
+const profilePostCount = document.getElementById("profile-post-count");
+const followerCount = document.getElementById("profile-follower-count");
+const followingCount = document.getElementById("profile-following-count");
+
+let profileData;
+
+try {
+    profileData = JSON.parse(
+        localStorage.getItem("instagram_profile")
+    ) || {};
+} catch {
+    profileData = {};
+}
+
+// Restore profile information
+profileBioText.textContent =
+    profileData.bio || "Creative mind. Developer. Storyteller. ✨";
+
+profileName.textContent =
+    profileData.name || "Abhishek Sharma";
+
+if (profileData.image) {
+    profileImage.src = profileData.image;
+}
+
+// Save profile information
+function saveProfile() {
+    try {
+        localStorage.setItem(
+            "instagram_profile",
+            JSON.stringify(profileData)
+        );
+        return true;
+    } catch (error) {
+        console.error("Profile storage error:", error);
+        alert("Profile storage is full.");
+        return false;
+    }
+}
+
+// Navigate to profile
+profileLink.addEventListener("click", event => {
+    event.preventDefault();
+
+    feedView.style.display = "none";
+    rightPanel.style.display = "none";
+    profileView.style.display = "block";
+
+    renderProfile();
+});
+
+// Navigate back to home
+const homeLink = document.getElementById("home-link");
+
+if (homeLink) {
+    homeLink.addEventListener("click", event => {
+        event.preventDefault();
+
+        profileView.style.display = "none";
+        feedView.style.display = "block";
+        rightPanel.style.display = "";
+
+        renderPosts();
+    });
+}
+
+// Render profile posts
+let showingSavedPosts = false;
+
+function renderProfile() {
+
+    const ownPosts = posts.filter(
+        post => post.username === "your_username"
+    );
+
+    profilePostCount.textContent = ownPosts.length;
+
+    followerCount.textContent =
+        profileData.followers ?? 125;
+
+    followingCount.textContent =
+        profileData.following ?? 180;
+
+    const displayedPosts = showingSavedPosts
+        ? posts.filter(post => post.saved)
+        : ownPosts;
+
+    if (displayedPosts.length === 0) {
+
+        profileGrid.innerHTML = `
+            <div class="empty-profile">
+                <h2>${showingSavedPosts ? "No Saved Posts" : "No Posts Yet"}</h2>
+                <p>${showingSavedPosts
+                    ? "Posts you bookmark will appear here."
+                    : "Share your first photo with the world."}</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    profileGrid.innerHTML = displayedPosts.map(post => {
+
+        const imageSource = post.photo.startsWith("data:")
+            ? post.photo
+            : `https://images.unsplash.com/${post.photo}?auto=format&fit=crop&w=500&q=80`;
+
+        return `
+            <img
+                src="${imageSource}"
+                alt="Profile post"
+            >
+        `;
+    }).join("");
+}
+
+// Edit profile
+document.getElementById("edit-profile-btn")
+    .addEventListener("click", () => {
+
+        const newName = prompt(
+            "Enter your display name:",
+            profileName.textContent
+        );
+
+        if (newName === null) return;
+
+        const newBio = prompt(
+            "Enter your bio:",
+            profileBioText.textContent
+        );
+
+        if (newBio === null) return;
+
+        profileData.name = newName.trim();
+        profileData.bio = newBio.trim();
+
+        profileName.textContent = profileData.name;
+        profileBioText.textContent = profileData.bio;
+
+        if (saveProfile()) {
+            alert("Profile updated successfully!");
+        }
+    });
+
+// Change profile photo
+document.getElementById("change-photo-btn")
+    .addEventListener("click", () => {
+        profileImageUpload.click();
+    });
+
+profileImage.addEventListener("click", () => {
+    profileImageUpload.click();
+});
+
+profileImageUpload.addEventListener("change", () => {
+
+    const file = profileImageUpload.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if (file.size > 500 * 1024) {
+        alert("Choose an image smaller than 500 KB.");
+        profileImageUpload.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = event => {
+
+        const previousImage = profileData.image;
+
+        profileData.image = event.target.result;
+
+        if (saveProfile()) {
+            profileImage.src = profileData.image;
+        } else {
+            profileData.image = previousImage;
+        }
+
+        profileImageUpload.value = "";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// Posts and Saved tabs
+const profileTabs = document.querySelectorAll(".profile-tabs span");
+
+profileTabs[0].addEventListener("click", () => {
+    showingSavedPosts = false;
+    profileTabs[0].classList.add("active");
+    profileTabs[1].classList.remove("active");
+    renderProfile();
+});
+
+profileTabs[1].addEventListener("click", () => {
+    showingSavedPosts = true;
+    profileTabs[1].classList.add("active");
+    profileTabs[0].classList.remove("active");
+    renderProfile();
+});
+
+console.log("Profile module initialized!");
