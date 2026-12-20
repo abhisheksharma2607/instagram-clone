@@ -374,3 +374,48 @@ button {
     padding: 12px;
     border-radius: 8px;
 }
+
+/* Phase 3 - Interactive Features */
+
+.like-btn,
+.save-btn {
+    transition: transform 0.2s ease;
+}
+
+.like-btn:active,
+.save-btn:active {
+    transform: scale(1.3);
+}
+
+.like-btn.liked {
+    color: #ed4956;
+}
+
+.save-btn.saved {
+    color: #262626;
+}
+
+.comment-item {
+    font-size: 13px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.comment-item strong {
+    margin-right: 5px;
+}
+
+.comments-list {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.comment-input {
+    font-family: inherit;
+    font-size: 13px;
+    background: transparent;
+}
+
+.comment-input:focus {
+    border-bottom: 1px solid #0095f6;
+}
